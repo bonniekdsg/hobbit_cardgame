@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Estilo crítico: até o CSS principal chegar, só o fundo escuro (sem os
+         ícones SVG sem tamanho, que aparecem gigantes). styles.css revela .app. -->
+    <style>
+      html { background: #060a07; color-scheme: dark; overflow: hidden; }
+      body { margin: 0; }
+      .app { visibility: hidden; }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#060a07" />
+    <meta name="description" content="Visualizador 3D interativo das cartas colecionáveis de The Hobbit: pilha, leque, galeria e foco." />
+    <title>The Hobbit — Coleção de cartas</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/models/hobbit-cards.glb" as="fetch" type="model/gltf-binary" crossorigin />
+    <link rel="prefetch" href="/models/album.glb" as="fetch" type="model/gltf-binary" crossorigin />
+    <link rel="preload" href="/fonts/ringbearer/RINGM___.TTF" as="font" type="font/ttf" crossorigin />
+  </head>
+  <body>
+    <main class="app" id="app" data-mode="stack">
+      <div class="backdrop" aria-hidden="true"></div>
+      <canvas id="stage" class="stage" tabindex="0" aria-label="Mesa de cartas. Use as setas para escolher uma carta, F para virar e Enter para inspecionar."></canvas>
+
+      <header class="top" data-hud>
+        <div class="top__left">
+          <div class="brand">
+            <span class="brand__title">The Hobbit</span>
+            <span class="brand__meta"><span class="brand__set">Coleção <span aria-hidden="true">·</span> </span><span data-count>11 cartas</span></span>
+          </div>
+          <nav class="sections" aria-label="Seções">
+            <span class="sections__indicator" aria-hidden="true"></span>
+            <button class="sections__tab" type="button" data-section="colecao" aria-pressed="true">Coleção</button>
+            <button class="sections__tab" type="button" data-section="album" aria-pressed="false">Álbum</button>
+          </nav>
+        </div>
+
+        <nav class="modes" aria-label="Modo de visualização">
+          <span class="modes__indicator" aria-hidden="true"></span>
+          <button class="modes__tab" type="button" data-mode="stack" aria-pressed="true" data-tip="Pilha · 1">Pilha</button>
+          <button class="modes__tab" type="button" data-mode="fan" aria-pressed="false" data-tip="Leque · 2">Leque</button>
+          <button class="modes__tab" type="button" data-mode="gallery" aria-pressed="false" data-tip="Galeria · 3">Galeria</button>
+          <button class="modes__tab" type="button" data-mode="focus" aria-pressed="false" data-tip="Foco · 4">Foco</button>
+        </nav>
+      </header>
+
+      <section class="info" data-hud aria-live="polite" aria-atomic="true">
+        <div class="info__inner">
+          <p class="info__rarity"><svg class="gem" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0.6 11.2 7 6 13.4 0.8 7Z" /></svg><span data-field="rarity">Épico</span><span class="info__side" data-field="side" hidden>Verso</span></p>
+          <h1 class="info__name" data-field="name">Bilbo Baggins</h1>
+          <p class="info__traits" data-field="traits">Hobbit · Andarilho · Herói</p>
+          <div class="info__stats">
+            <p class="stat"><span class="stat__value" data-field="power">120</span><span class="stat__label" data-field="powerLabel">Poder</span></p>
+            <p class="stat stat--quiet"><span class="stat__label">Nº</span><span class="stat__num" data-field="number">001/120</span></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="tools" data-hud role="toolbar" aria-label="Ações da carta">
+        <button class="tool" type="button" data-action="flip" aria-label="Virar carta" data-tip="Virar · F">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7" /><path d="M20 3.5v5.2h-5.2" /><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3" /><path d="M4 20.5v-5.2h5.2" /></svg>
+        </button>
+        <button class="tool" type="button" data-action="send-back" aria-label="Mandar a carta da frente para o fundo" data-tip="Mandar para o fundo · B">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3.5" width="11" height="14" rx="1.6" /><path d="M5 7.5v11.4c0 .9.7 1.6 1.6 1.6H15" /></svg>
+        </button>
+        <button class="tool" type="button" data-action="bring-front" aria-label="Trazer a carta selecionada para a frente" data-tip="Trazer para a frente · T">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="6.5" width="11" height="14" rx="1.6" /><path d="M9 3.5h8.4c.9 0 1.6.7 1.6 1.6V15" /></svg>
+        </button>
+        <span class="tools__sep" aria-hidden="true"></span>
+        <button class="tool" type="button" data-action="zoom-out" aria-label="Afastar" data-tip="Afastar · −">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 4.5 4.5M7.5 10.5h6" /></svg>
+        </button>
+        <button class="tool" type="button" data-action="zoom-in" aria-label="Aproximar" data-tip="Aproximar · +">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 4.5 4.5M7.5 10.5h6M10.5 7.5v6" /></svg>
+        </button>
+        <span class="tools__sep" aria-hidden="true"></span>
+        <button class="tool" type="button" data-action="reset" aria-label="Restaurar as cartas" data-tip="Restaurar · R">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" /><path d="M4.5 4v5h5" /></svg>
+        </button>
+      </div>
+
+      <div class="focus-nav" data-hud>
+        <button class="focus-nav__btn focus-nav__btn--prev" type="button" data-action="prev" aria-label="Carta anterior" data-tip="Anterior · ←">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5" /></svg>
+        </button>
+        <button class="focus-nav__btn focus-nav__btn--next" type="button" data-action="next" aria-label="Próxima carta" data-tip="Próxima · →">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" /></svg>
+        </button>
+      </div>
+
+      <p class="hint" data-hud aria-hidden="true"></p>
+
+      <section class="album-hud" data-hud hidden aria-label="Álbum">
+        <div class="album-caption" aria-live="polite">
+          <p class="album-caption__eyebrow" data-album="eyebrow">Álbum da coleção</p>
+          <h2 class="album-caption__title" data-album="title">Quest of Erebor</h2>
+          <p class="album-caption__meta" data-album="meta">11 de 18 cartas</p>
+        </div>
+        <div class="album-nav" role="toolbar" aria-label="Páginas do álbum">
+          <button class="tool" type="button" data-album-action="prev" aria-label="Página anterior" data-tip="Anterior · ←">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5" /></svg>
+          </button>
+          <button class="album-btn" type="button" data-album-action="toggle">Abrir álbum</button>
+          <button class="tool" type="button" data-album-action="next" aria-label="Próxima página" data-tip="Próxima · →">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" /></svg>
+          </button>
+        </div>
+        <div class="album-inspect" role="toolbar" aria-label="Carta em destaque" hidden>
+          <button class="album-btn album-btn--quiet" type="button" data-album-action="back">Voltar ao álbum</button>
+          <button class="album-btn" type="button" data-album-action="viewer">Ver na coleção</button>
+        </div>
+      </section>
+
+      <div class="loader" role="status" aria-live="polite">
+        <div class="loader__bg" aria-hidden="true"></div>
+        <div class="loader__content">
+          <p class="loader__eyebrow" aria-hidden="true">Quest of Erebor</p>
+          <p class="loader__title"><span class="loader__word">The Hobbit</span></p>
+          <div class="loader__rule" aria-hidden="true">
+            <span class="loader__gem"></span>
+            <span class="loader__bar"><span class="loader__fill"></span></span>
+            <span class="loader__gem"></span>
+          </div>
+          <p class="loader__label">
+            <span data-loader-label>Abrindo a coleção</span>
+            <span class="loader__pct" data-loader-pct aria-hidden="true">0%</span>
+          </p>
+          <button class="loader__retry" type="button" hidden>Tentar de novo</button>
+        </div>
+      </div>
+
+      <div class="debug" hidden></div>
+    </main>
+    <noscript>Esta coleção precisa de JavaScript e WebGL para mostrar as cartas em 3D.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

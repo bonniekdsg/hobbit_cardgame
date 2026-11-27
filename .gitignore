@@ -1,0 +1,16 @@
+# Dependências e builds
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Blender: backups automáticos (o histórico fica nos _v###)
+*.blend1
+*.blend2
+
+# Ambiente e logs
+.env
+.env.*
+*.log
+.DS_Store
+.vscode/
+.idea/

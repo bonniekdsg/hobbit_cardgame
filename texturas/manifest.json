@@ -1,0 +1,242 @@
+[
+  {
+    "name": "bilbo",
+    "corner_radius_frac": 0.0518,
+    "source": [
+      1728,
+      2304
+    ],
+    "bbox": [
+      38,
+      44,
+      1684,
+      2261
+    ],
+    "crop": [
+      1647,
+      2218
+    ],
+    "scale_x": 0.6509,
+    "scale_y": 0.6492
+  },
+  {
+    "name": "gandalf",
+    "corner_radius_frac": 0.0512,
+    "source": [
+      1728,
+      2304
+    ],
+    "bbox": [
+      28,
+      23,
+      1693,
+      2286
+    ],
+    "crop": [
+      1666,
+      2264
+    ],
+    "scale_x": 0.6435,
+    "scale_y": 0.636
+  },
+  {
+    "name": "thorin",
+    "corner_radius_frac": 0.0527,
+    "source": [
+      1728,
+      2304
+    ],
+    "bbox": [
+      52,
+      55,
+      1670,
+      2240
+    ],
+    "crop": [
+      1619,
+      2186
+    ],
+    "scale_x": 0.6621,
+    "scale_y": 0.6587
+  },
+  {
+    "name": "balin",
+    "corner_radius_frac": 0.0533,
+    "source": [
+      1728,
+      2304
+    ],
+    "bbox": [
+      0,
+      0,
+      1727,
+      2303
+    ],
+    "crop": [
+      1728,
+      2304
+    ],
+    "scale_x": 0.6204,
+    "scale_y": 0.625
+  },
+  {
+    "name": "dwalin",
+    "corner_radius_frac": 0.0533,
+    "source": [
+      1728,
+      2304
+    ],
+    "bbox": [
+      0,
+      0,
+      1727,
+      2303
+    ],
+    "crop": [
+      1728,
+      2304
+    ],
+    "scale_x": 0.6204,
+    "scale_y": 0.625
+  },
+  {
+    "name": "fili",
+    "corner_radius_frac": 0.0533,
+    "source": [
+      1728,
+      2304
+    ],
+    "bbox": [
+      0,
+      0,
+      1727,
+      2303
+    ],
+    "crop": [
+      1728,
+      2304
+    ],
+    "scale_x": 0.6204,
+    "scale_y": 0.625
+  },
+  {
+    "name": "kili",
+    "corner_radius_frac": 0.0553,
+    "source": [
+      1728,
+      2304
+    ],
+    "bbox": [
+      0,
+      0,
+      1727,
+      2303
+    ],
+    "crop": [
+      1728,
+      2304
+    ],
+    "scale_x": 0.6204,
+    "scale_y": 0.625
+  },
+  {
+    "name": "bard",
+    "corner_radius_frac": 0.0495,
+    "source": [
+      1728,
+      2304
+    ],
+    "bbox": [
+      37,
+      56,
+      1691,
+      2244
+    ],
+    "crop": [
+      1655,
+      2189
+    ],
+    "scale_x": 0.6477,
+    "scale_y": 0.6578
+  },
+  {
+    "name": "smaug",
+    "corner_radius_frac": 0.0511,
+    "source": [
+      1728,
+      2304
+    ],
+    "bbox": [
+      26,
+      19,
+      1695,
+      2260
+    ],
+    "crop": [
+      1670,
+      2242
+    ],
+    "scale_x": 0.6419,
+    "scale_y": 0.6423
+  },
+  {
+    "name": "erebor",
+    "corner_radius_frac": 0.045,
+    "source": [
+      1728,
+      2304
+    ],
+    "bbox": [
+      28,
+      51,
+      1697,
+      2253
+    ],
+    "crop": [
+      1670,
+      2203
+    ],
+    "scale_x": 0.6419,
+    "scale_y": 0.6537
+  },
+  {
+    "name": "hobbiton",
+    "corner_radius_frac": 0.053,
+    "source": [
+      1728,
+      2304
+    ],
+    "bbox": [
+      26,
+      10,
+      1700,
+      2281
+    ],
+    "crop": [
+      1675,
+      2272
+    ],
+    "scale_x": 0.64,
+    "scale_y": 0.6338
+  },
+  {
+    "name": "back",
+    "corner_radius_frac": 0.0651,
+    "source": [
+      1086,
+      1448
+    ],
+    "bbox": [
+      18,
+      17,
+      1066,
+      1447
+    ],
+    "crop": [
+      1049,
+      1431
+    ],
+    "scale_x": 1.0219,
+    "scale_y": 1.0063
+  }
+]

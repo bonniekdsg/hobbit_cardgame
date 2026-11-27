@@ -1,0 +1,44 @@
+{
+  "fase": "F3",
+  "limiar_iou": 0.975,
+  "iou": 0.9111,
+  "aprovado_silhueta": false,
+  "falta_pct_da_ref": 0.23,
+  "sobra_pct_da_ref": 9.51,
+  "tamanho_comparacao": [
+    1024,
+    1536
+  ],
+  "metodo_mascara": "chave_de_fundo(bg=[0.996, 0.996, 0.996], tol=0.12)+buracos_preenchidos",
+  "camera": "CAM_Album_Edge",
+  "lente_mm": 50.0,
+  "blender": "5.2.1 LTS",
+  "arquivo": "/Users/andrebonniek/scripts/hobbit-cards/blend/hobbit_cards_v004_colecao-pt.blend",
+  "ignorados": [],
+  "limites": "Mede só a silhueta nesta câmera. Detalhes internos, materiais e outras vistas exigem comparação visual.",
+  "bordas_px": {
+    "esquerda": 11,
+    "direita": 12,
+    "topo": -4,
+    "base": -7
+  },
+  "dicas": [
+    "esquerda: modelo passa 11 px",
+    "direita: modelo passa 12 px",
+    "topo: modelo fica aquém 4 px",
+    "base: modelo fica aquém 7 px"
+  ],
+  "centro_delta_px": [
+    0.0,
+    -1.1
+  ],
+  "largura_ref_vs_modelo": [
+    258,
+    281
+  ],
+  "altura_ref_vs_modelo": [
+    1468,
+    1457
+  ],
+  "overlay": "/Users/andrebonniek/scripts/hobbit-cards/provas/ALB_F3__edge_overlay.png"
+}

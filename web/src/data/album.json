@@ -1,0 +1,21 @@
+{
+  "$comment": "Fonte única do álbum: tools/build_album_pages.py gera as páginas a partir daqui e o app usa o mesmo arquivo. Cada página de cartas tem 6 espaços; null = espaço vazio (Não coletada).",
+  "page": { "widthMm": 235, "heightMm": 322, "px": [1280, 1754] },
+  "categories": {
+    "Personagens": ["bilbo", "gandalf", "thorin", "balin", "dwalin", "fili", "kili", "bard"],
+    "Criaturas": ["smaug"],
+    "Cenários": ["erebor", "hobbiton"],
+    "Equipamentos": [],
+    "Relíquias": [],
+    "Magias": [],
+    "Eventos": []
+  },
+  "pages": [
+    { "id": "rosto", "kind": "frontispiece", "side": "left" },
+    { "id": "companhia", "kind": "cards", "side": "right", "number": 1, "title": "A Companhia de Thorin", "header": "companhia", "slots": ["thorin", "balin", "dwalin", "fili", "kili", "bilbo"] },
+    { "id": "aliados", "kind": "cards", "side": "left", "number": 2, "title": "Aliados e Inimigos", "header": "aliados", "slots": ["gandalf", "bard", "smaug", null, null, null] },
+    { "id": "reinos", "kind": "cards", "side": "right", "number": 3, "title": "Os Reinos da Terra-Média", "header": "reinos", "slots": ["hobbiton", "erebor", null, null, null, null] },
+    { "id": "diario", "kind": "journal", "side": "left", "number": 4, "title": "Diário da Coleção", "header": "diario" },
+    { "id": "fim", "kind": "end", "side": "right" }
+  ]
+}

@@ -1,0 +1,20 @@
+# Normalização de texto
+* text=auto eol=lf
+
+# Binários (git comum): assets do site, deploy sem LFS (Vercel/Pages)
+*.glb  binary
+*.ttf  binary
+*.gif  binary
+*.webp binary
+*.png  binary
+
+# Fonte Ringbearer: a licença exige o pacote original intacto (byte a byte)
+web/public/fonts/ringbearer/** -text
+
+# Pipeline de arte (fontes, provas e exports): Git LFS
+refs/**/*.png     filter=lfs diff=lfs merge=lfs -text
+texturas/**/*.png filter=lfs diff=lfs merge=lfs -text
+provas/**/*.png   filter=lfs diff=lfs merge=lfs -text
+figma/**/*.png    filter=lfs diff=lfs merge=lfs -text
+*.blend           filter=lfs diff=lfs merge=lfs -text
+exports/*.glb     filter=lfs diff=lfs merge=lfs -text

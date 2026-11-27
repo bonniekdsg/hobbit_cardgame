@@ -1,0 +1,44 @@
+{
+  "fase": "F3",
+  "limiar_iou": 0.975,
+  "iou": 0.9158,
+  "aprovado_silhueta": false,
+  "falta_pct_da_ref": 8.34,
+  "sobra_pct_da_ref": 0.09,
+  "tamanho_comparacao": [
+    1024,
+    1536
+  ],
+  "metodo_mascara": "chave_de_fundo(bg=[0.996, 0.996, 0.996], tol=0.12)+buracos_preenchidos",
+  "camera": "CAM_Album_Spine",
+  "lente_mm": 50.0,
+  "blender": "5.2.1 LTS",
+  "arquivo": "/Users/andrebonniek/scripts/hobbit-cards/blend/hobbit_cards_v004_colecao-pt.blend",
+  "ignorados": [],
+  "limites": "Mede só a silhueta nesta câmera. Detalhes internos, materiais e outras vistas exigem comparação visual.",
+  "bordas_px": {
+    "esquerda": -16,
+    "direita": -15,
+    "topo": -3,
+    "base": -4
+  },
+  "dicas": [
+    "esquerda: modelo fica aquém 16 px",
+    "direita: modelo fica aquém 15 px",
+    "topo: modelo fica aquém 3 px",
+    "base: modelo fica aquém 4 px"
+  ],
+  "centro_delta_px": [
+    0.1,
+    -0.6
+  ],
+  "largura_ref_vs_modelo": [
+    320,
+    289
+  ],
+  "altura_ref_vs_modelo": [
+    1502,
+    1495
+  ],
+  "overlay": "/Users/andrebonniek/scripts/hobbit-cards/provas/ALB_F3__spine_overlay.png"
+}
